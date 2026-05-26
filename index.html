@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gerador de Requisitos com IA</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="intro-panel" aria-labelledby="titulo-principal">
+        <div class="brand-mark" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+
+        <div class="intro-copy">
+          <p class="eyebrow">Análise e Desenvolvimento de Sistemas</p>
+          <h1 id="titulo-principal">Gerador de Requisitos com IA</h1>
+          <p class="subtitle">
+            Transforme uma ideia simples de sistema em um painel inicial de análise para estudar, discutir e evoluir.
+          </p>
+        </div>
+
+        <form class="idea-form" id="ideaForm">
+          <label for="ideaInput">Ideia do sistema</label>
+          <div class="input-row">
+            <input
+              id="ideaInput"
+              name="ideaInput"
+              type="text"
+              autocomplete="off"
+              placeholder="Exemplo: Um sistema de agendamento para uma barbearia"
+            />
+            <button type="submit">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M13 2 4 14h7l-1 8 10-13h-7l1-7Z"></path>
+              </svg>
+              Gerar requisitos
+            </button>
+          </div>
+          <p class="form-note" id="formNote">Use uma frase curta, como faria no começo de um trabalho de ADS.</p>
+        </form>
+      </section>
+
+      <section class="state-panel empty-state" id="emptyState" aria-live="polite">
+        <div class="empty-visual" aria-hidden="true">
+          <div class="screen-line line-coral"></div>
+          <div class="screen-line line-cyan"></div>
+          <div class="screen-line line-purple"></div>
+          <div class="screen-grid">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+        <div>
+          <h2>Pronto para levantar requisitos</h2>
+          <p>
+            Digite uma ideia como "Um sistema de agendamento para uma barbearia" e veja a estrutura aparecer em segundos.
+          </p>
+        </div>
+      </section>
+
+      <section class="state-panel loading-state" id="loadingState" aria-live="assertive" hidden>
+        <div class="spinner" aria-hidden="true"></div>
+        <p>Engenharia de Prompt em ação...</p>
+      </section>
+
+      <section class="results-panel" id="resultsPanel" aria-live="polite" hidden>
+        <div class="results-heading">
+          <p class="eyebrow">Painel gerado</p>
+          <h2 id="resultsTitle">Sistema de agendamento para barbearia</h2>
+        </div>
+
+        <div class="requirements-grid" id="requirementsGrid"></div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
